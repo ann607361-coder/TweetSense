@@ -1,39 +1,129 @@
-# COVID-19 Sentiment Analysis
+TweetSense – COVID-19 Sentiment Analysis
 
-مشروع تحليل مشاعر تغريدات COVID-19 باستخدام Simple RNN وLSTM وDistilBERT، مع تطبيق Streamlit، وفق متطلبات التكليف.
+TweetSense is a Natural Language Processing (NLP) project that analyzes the sentiment of tweets related to COVID-19. It uses deep learning and transformer-based models to classify text into three sentiment categories: Negative, Neutral, and Positive.
 
-## 1. الملفات المطلوبة للبيانات
+The project includes model training, evaluation, comparison, and an interactive web application built with Streamlit.
 
-ضعي ملفي البيانات التاليين داخل المجلد الرئيسي للمشروع بجانب `sentiment_analysis.ipynb`:
+Project Objectives
 
-- `Corona_NLP_train.csv`
-- `Corona_NLP_test.csv` (اختياري)
+- Analyze sentiment in COVID-19-related tweets.
+- Apply text preprocessing techniques for NLP.
+- Train and compare recurrent neural network models.
+- Fine-tune a transformer-based model for sentiment classification.
+- Evaluate model performance using standard classification metrics.
+- Build an interactive application for sentiment prediction.
 
-ملفات البيانات غير مرفقة في هذه الحزمة.
+Models Used
 
-## 2. تجهيز البيئة على Windows باستخدام CMD
+The project implements three models:
 
-أنشئي بيئة افتراضية:
+Model| Description
+Simple RNN| Recurrent neural network used as a baseline model.
+LSTM| Long Short-Term Memory network for learning sequential text patterns.
+DistilBERT| Transformer-based model fine-tuned for sentiment classification.
 
-```cmd
-python -m venv .venv
-.venv\Scripts\activate
-python -m pip install --upgrade pip
+Dataset
+
+The project uses the COVID-19 NLP Text Classification dataset.
+
+The dataset contains tweets labeled with sentiment categories. The original five sentiment classes are simplified into three categories:
+
+- Negative
+- Neutral
+- Positive
+
+The main text and label columns are used for training and evaluation.
+
+Project Structure
+```text
+TweetSense/
+│
+├── app.py
+├── sentiment_analysis.ipynb
+├── requirements.txt
+├── README.md
+│
+├── data/
+│
+├── saved_models/
+│   ├── lstm_model.keras
+│   ├── rnn_model.keras
+│   ├── keras_tokenizer.pkl
+│   ├── label_encoder.pkl
+│   └── sequence_config.json
+│
+└── screenshots/
+```
+Note: The DistilBERT model files are distributed separately through GitHub Releases because of their size.
+
+Technologies and Libraries
+
+- Python
+- TensorFlow / Keras
+- PyTorch
+- Hugging Face Transformers
+- Streamlit
+- Pandas
+- NumPy
+- Scikit-learn
+- NLTK
+- Emoji
+- Contractions
+
+Installation
+
+1. Clone the repository:
+```bash
+git clone https://github.com/ann607361-coder/TweetSense.git
+```
+2. Navigate to the project directory:
+
+cd TweetSense
+
+3. Install the required dependencies:
+```bash
 pip install -r requirements.txt
 ```
+4. Download the DistilBERT model archive from the "GitHub Releases" (https://github.com/ann607361-coder/TweetSense/releases) page and extract its contents into:
 
-## 3. تشغيل التدريب
+saved_models/bert_sentiment_model/
 
-افتحي `sentiment_analysis.ipynb` في Jupyter Notebook أو VS Code، اختاري Kernel الخاص بالبيئة `.venv`، ثم شغّلي الخلايا بالترتيب. سيقوم Notebook بتدريب النماذج وحفظ ملفاتها داخل `saved_models`.
+Make sure the extracted folder contains the model configuration, model weights, and tokenizer files.
 
-قد يحتاج تنزيل نموذج DistilBERT وبيانات NLTK إلى اتصال بالإنترنت.
+Running the Application
 
-## 4. تشغيل تطبيق Streamlit
-
-بعد إكمال التدريب وإنشاء ملفات النماذج:
-
-```cmd
+Start the Streamlit application:
+```bash
 streamlit run app.py
 ```
+The application allows users to:
 
-لا يمكن تشغيل التنبؤ قبل إنشاء ملفات النماذج المحفوظة من Notebook.
+- Enter a tweet or any text.
+- Select a sentiment analysis model.
+- Generate a sentiment prediction.
+- View the predicted sentiment.
+- View prediction confidence and class probabilities.
+
+Model Evaluation
+
+The models are evaluated using the following metrics:
+
+- Accuracy
+- Precision
+- Recall
+- F1-score
+- Confusion Matrix
+
+The Jupyter Notebook contains the model training and evaluation workflow, including the comparison of the implemented models.
+
+Conclusion
+
+TweetSense demonstrates the use of recurrent neural networks and transformer-based architectures for sentiment analysis. By comparing Simple RNN, LSTM, and DistilBERT, the project explores different approaches to understanding sentiment in textual data.
+
+The project also provides an interactive Streamlit interface that allows users to test the trained models on new text inputs.
+
+---
+
+Project: TweetSense – COVID-19 Sentiment Analysis
+Task: Natural Language Processing (NLP)
+Application: Streamlit
