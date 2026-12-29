@@ -1,0 +1,13 @@
+streamlit
+transformers
+numpy
+pandas
+scikit-learn
+nltk
+emoji
+contractions
+datasets
+matplotlib
+tensorflow
+torch
+python-dateutil>=2.8.2

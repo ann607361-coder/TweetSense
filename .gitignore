@@ -1,0 +1,29 @@
+# Training outputs
+bert_training_output/
+
+# Large model hosted in GitHub Releases
+saved_models/bert_sentiment_model/
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# IDE
+.vscode/
+.idea/
+
+# System files
+.DS_Store
+Thumbs.db
+
+# Secrets
+.env
